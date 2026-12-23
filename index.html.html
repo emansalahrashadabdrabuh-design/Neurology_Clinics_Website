@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="calm-navy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نيورو كير | دليل وإعلانات عيادات المخ والأعصاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =========================================================
+       نيورو كير — نظام التصميم والألوان الطبية (RTL)
+       ========================================================= */
+    :root,
+    [data-theme="calm-navy"] {
+      --primary-900: #0a1d30;
+      --primary-800: #0f2942;
+      --primary-700: #163a5c;
+      --primary-500: #25638f;
+      --teal-600: #0f766e;
+      --teal-500: #0d9488;
+      --teal-400: #2dd4bf;
+      --teal-soft: #e6f7f5;
+      --amber-600: #b45309;
+      --amber-500: #d97706;
+      --amber-400: #f59e0b;
+      --amber-soft: #fef3c7;
+      --bg: #f4f8fa;
+      --surface: #ffffff;
+      --surface-alt: #eaf1f5;
+      --text: #1e293b;
+      --text-muted: #52657a;
+      --border: #d7e2ea;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow-sm: 0 2px 10px rgba(15, 41, 66, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 41, 66, 0.09);
+      --shadow-lg: 0 20px 50px rgba(15, 41, 66, 0.14);
+    }
+
+    [data-theme="serene-indigo"] {
+      --primary-900: #141c40;
+      --primary-800: #1e2a5e;
+      --primary-700: #2c3c82;
+      --primary-500: #4f46e5;
+      --teal-600: #0284c7;
+      --teal-500: #0ea5e9;
+      --teal-400: #38bdf8;
+      --teal-soft: #e0f2fe;
+      --amber-600: #7c3aed;
+      --amber-500: #8b5cf6;
+      --amber-400: #a78bfa;
+      --amber-soft: #ede9fe;
+      --bg: #f5f7ff;
+      --surface: #ffffff;
+      --surface-alt: #e9edfc;
+      --text: #1e2340;
+      --text-muted: #545d82;
+      --border: #d8dff5;
+    }
+
+    [data-theme="sage-clinic"] {
+      --primary-900: #0b2e2c;
+      --primary-800: #134e4a;
+      --primary-700: #115e59;
+      --primary-500: #0f766e;
+      --teal-600: #15803d;
+      --teal-500: #16a34a;
+      --teal-400: #4ade80;
+      --teal-soft: #e8f7ee;
+      --amber-600: #a16207;
+      --amber-500: #ca8a04;
+      --amber-400: #eab308;
+      --amber-soft: #fef9c3;
+      --bg: #f4faf7;
+      --surface: #ffffff;
+      --surface-alt: #e7f3ec;
+      --text: #19302c;
+      --text-muted: #4b6862;
+      --border: #cde0d6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .container { width: min(1220px, 92%); margin-inline: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; }
+
+    /* الشريط الإعلاني العلوي */
+    .top-ad-bar {
+      background: linear-gradient(90deg, var(--primary-900), var(--primary-800), var(--teal-600));
+      color: #fff; font-size: 0.9rem; padding: 0.55rem 0; position: relative; z-index: 60;
+    }
+    .top-ad-bar.hidden { display: none; }
+    .top-ad-content { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .top-ad-text { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .ad-pill {
+      display: inline-flex; align-items: center; background: var(--amber-500); color: #fff;
+      font-size: 0.72rem; font-weight: 700; padding: 0.12rem 0.55rem; border-radius: 999px;
+    }
+    .ad-pill.dark { background: var(--primary-800); }
+    .top-ad-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-link-light {
+      background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px; padding: 0.18rem 0.85rem; font-size: 0.82rem; font-weight: 700; transition: 0.2s ease;
+    }
+    .btn-link-light:hover { background: #fff; color: var(--primary-800); }
+    .icon-close-light { background: transparent; border: none; color: rgba(255, 255, 255, 0.85); font-size: 1.35rem; line-height: 1; padding: 0 0.2rem; }
+    .icon-close-light:hover { color: #fff; }
+
+    /* الهيدر */
+    .site-header {
+      position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); transition: box-shadow 0.2s ease;
+    }
+    .site-header.scrolled { box-shadow: var(--shadow-sm); }
+    .nav-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary-800), var(--teal-500));
+      color: #fff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-text strong { font-size: 1.15rem; font-weight: 800; color: var(--primary-800); white-space: nowrap; }
+    .brand-text small { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+    .main-nav { display: flex; align-items: center; gap: 1.15rem; font-weight: 600; font-size: 0.92rem; color: var(--text); }
+    .main-nav a { position: relative; padding: 0.25rem 0; white-space: nowrap; transition: color 0.2s ease; }
+    .main-nav a:hover { color: var(--teal-500); }
+    .header-actions { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+    .mobile-menu-btn {
+      display: none; flex-direction: column; gap: 5px; width: 38px; height: 38px;
+      align-items: center; justify-content: center; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .mobile-menu-btn span { display: block; width: 18px; height: 2px; background: var(--primary-800); border-radius: 2px; }
+
+    /* الأزرار */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      border: none; border-radius: 12px; padding: 0.72rem 1.35rem; font-weight: 700;
+      font-size: 0.94rem; transition: transform 0.16s ease, box-shadow 0.2s ease; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-800), var(--teal-500));
+      color: #fff; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.22);
+    }
+    .btn-primary-sm {
+      background: linear-gradient(135deg, var(--primary-800), var(--teal-500));
+      color: #fff; border: none; border-radius: 10px; padding: 0.5rem 1.05rem;
+      font-size: 0.86rem; font-weight: 700; white-space: nowrap;
+    }
+    .btn-outline-sm {
+      background: transparent; color: var(--primary-800); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 0.46rem 0.95rem; font-size: 0.85rem; font-weight: 700;
+      transition: 0.2s ease; white-space: nowrap;
+    }
+    .btn-outline-sm:hover { border-color: var(--teal-500); color: var(--teal-600); background: var(--teal-soft); }
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
+      color: #fff; box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25);
+    }
+    .btn-amber:hover { filter: brightness(1.06); }
+    .btn-sm { padding: 0.48rem 0.95rem; font-size: 0.84rem; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.12), transparent 32%),
+        linear-gradient(155deg, var(--primary-900) 0%, var(--primary-800) 58%, #123b57 100%);
+      color: #fff; padding: 4.5rem 0 4.25rem; position: relative; overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 3rem; align-items: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.55rem; background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18); padding: 0.32rem 0.95rem; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; margin-bottom: 1.1rem; color: #e2f6f3;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-400); box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.25); }
+    .hero h1 { font-size: clamp(2rem, 3.8vw, 3.05rem); line-height: 1.28; font-weight: 800; margin-bottom: 1rem; }
+    .text-accent { color: var(--teal-400); }
+    .hero-lead { font-size: 1.06rem; color: rgba(241, 248, 252, 0.86); max-width: 56ch; margin-bottom: 1.75rem; }
+    .hero-search {
+      background: #fff; border-radius: 18px; padding: 0.8rem;
+      display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem;
+      box-shadow: var(--shadow-lg); margin-bottom: 1.9rem;
+    }
+    .search-field { display: flex; flex-direction: column; padding-inline: 0.5rem; border-inline-end: 1px solid var(--border); }
+    .search-field:nth-of-type(2) { border-inline-end: none; }
+    .search-field label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.1rem; }
+    .search-field select { border: none; outline: none; background: transparent; font-size: 0.94rem; font-weight: 700; color: var(--primary-800); padding: 0.15rem 0; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 2.2rem; }
+    .stat { display: flex; flex-direction: column; }
+    .stat strong { font-size: 1.55rem; font-weight: 800; color: #fff; line-height: 1.15; }
+    .stat span { font-size: 0.84rem; color: rgba(226, 242, 250, 0.78); }
+
+    .hero-visual { position: relative; }
+    .neural-card {
+      position: relative; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; padding: 1.4rem;
+      backdrop-filter: blur(8px); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+    .neural-bg-glow {
+      position: absolute; inset: 15%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.28), transparent 70%);
+      filter: blur(22px); pointer-events: none;
+    }
+    .neural-svg { width: 100%; height: auto; display: block; position: relative; z-index: 1; }
+    .floating-badge {
+      position: absolute; z-index: 2; background: #fff; color: var(--text); border-radius: 14px;
+      padding: 0.65rem 0.9rem; display: flex; align-items: center; gap: 0.6rem;
+      box-shadow: var(--shadow-md); font-size: 0.82rem; line-height: 1.3;
+    }
+    .floating-badge strong { display: block; color: var(--primary-800); font-size: 0.84rem; }
+    .floating-badge small { color: var(--text-muted); font-size: 0.74rem; }
+    .badge-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--teal-soft); display: grid; place-items: center; font-size: 1rem; }
+    .floating-top { top: -14px; left: -10px; }
+    .floating-bottom { bottom: -14px; right: -10px; }
+
+    /* البانر الإعلاني */
+    .ad-banner-section { padding: 1.75rem 0 0.75rem; }
+    .leaderboard-ad {
+      background: linear-gradient(135deg, #fffdf8 0%, #fff7e6 55%, var(--teal-soft) 100%);
+      border: 1.5px dashed var(--amber-500); border-radius: 18px;
+      padding: 1rem 1.35rem 1.25rem; box-shadow: var(--shadow-sm);
+    }
+    .ad-meta-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.65rem; }
+    .ad-badge {
+      display: inline-flex; align-items: center; background: var(--amber-soft); color: var(--amber-600);
+      border: 1px solid rgba(217, 119, 6, 0.25); font-size: 0.72rem; font-weight: 800;
+      padding: 0.14rem 0.6rem; border-radius: 999px;
+    }
+    .ad-badge.muted { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+    .ad-size-hint { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; direction: ltr; }
+    .leaderboard-ad-body { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; }
+    .ad-brand-icon {
+      width: 60px; height: 60px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary-800), var(--teal-500));
+      color: #fff; font-weight: 800; font-size: 1rem; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .ad-copy { flex: 1; min-width: 240px; }
+    .ad-copy h3 { font-size: 1.12rem; font-weight: 800; color: var(--primary-800); margin-bottom: 0.15rem; }
+    .ad-copy p { font-size: 0.9rem; color: var(--text-muted); }
+    .ad-cta-group { display: flex; align-items: center; gap: 0.8rem; }
+    .ad-discount { background: var(--primary-800); color: #fff; font-weight: 800; font-size: 0.85rem; padding: 0.35rem 0.75rem; border-radius: 10px; }
+
+    /* الأقسام */
+    .section { padding: 4rem 0; }
+    .section-alt { background: var(--surface-alt); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+    .section-head.center { flex-direction: column; align-items: center; text-align: center; }
+    .section-head.center p { max-width: 60ch; }
+    .section-kicker {
+      display: inline-block; color: var(--teal-600); background: var(--teal-soft);
+      font-size: 0.8rem; font-weight: 800; padding: 0.22rem 0.8rem; border-radius: 999px; margin-bottom: 0.5rem;
+    }
+    .section-head h2 { font-size: clamp(1.55rem, 2.6vw, 2.1rem); font-weight: 800; color: var(--primary-800); line-height: 1.3; margin-bottom: 0.35rem; }
+    .section-head p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .filter-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface); color: var(--text-muted); border: 1.5px solid var(--border);
+      border-radius: 999px; padding: 0.4rem 1rem; font-size: 0.85rem; font-weight: 700; transition: 0.2s ease;
+    }
+    .pill:hover { border-color: var(--teal-500); color: var(--primary-800); }
+    .pill.active { background: var(--primary-800); color: #fff; border-color: var(--primary-800); }
+
+    /* الإعلانات */
+    .ads-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+    .ad-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.35rem;
+      display: flex; flex-direction: column; gap: 0.75rem; box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .ad-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--teal-500); }
+    .ad-card.featured { border: 1.5px solid var(--amber-400); background: linear-gradient(180deg, #fffdf7 0%, #ffffff 42%); }
+    .ad-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .ad-offer-tag { background: var(--teal-soft); color: var(--teal-600); font-size: 0.76rem; font-weight: 800; padding: 0.18rem 0.65rem; border-radius: 8px; }
+    .ad-card h3 { font-size: 1.08rem; font-weight: 800; color: var(--primary-800); line-height: 1.4; }
+    .ad-card p { font-size: 0.9rem; color: var(--text-muted); flex: 1; }
+    .ad-card-meta { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; color: var(--text-muted); padding-top: 0.5rem; border-top: 1px solid var(--border); }
+    .ad-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.25rem; }
+    .advertise-cta {
+      margin-top: 2rem; background: linear-gradient(135deg, var(--surface) 0%, var(--teal-soft) 100%);
+      border: 1.5px solid var(--teal-500); border-radius: 20px; padding: 1.6rem 2rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .advertise-cta h3 { font-size: 1.2rem; font-weight: 800; color: var(--primary-800); margin: 0.45rem 0 0.2rem; }
+    .advertise-cta p { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* التخصصات */
+    .specialties-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .specialty-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem;
+      text-align: right; display: flex; flex-direction: column; gap: 0.55rem; transition: 0.2s ease;
+    }
+    .specialty-card:hover { transform: translateY(-4px); border-color: var(--teal-500); box-shadow: var(--shadow-md); }
+    .spec-icon { width: 52px; height: 52px; border-radius: 15px; background: var(--teal-soft); display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .specialty-card h3 { font-size: 1.08rem; font-weight: 800; color: var(--primary-800); }
+    .specialty-card p { font-size: 0.9rem; color: var(--text-muted); flex: 1; }
+    .spec-link { font-size: 0.85rem; font-weight: 800; color: var(--teal-600); margin-top: 0.35rem; }
+
+    /* دليل الأطباء + السايدبار */
+    .inline-filters { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+    .inline-filters select {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px;
+      padding: 0.5rem 0.9rem; font-size: 0.9rem; font-weight: 600; color: var(--primary-800); outline: none;
+    }
+    .clinics-layout { display: grid; grid-template-columns: 1fr 310px; gap: 1.5rem; align-items: start; }
+    .doctors-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+    .doctor-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.35rem;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.85rem; transition: 0.2s ease;
+    }
+    .doctor-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .doctor-header { display: flex; align-items: center; gap: 0.9rem; }
+    .doctor-avatar {
+      width: 58px; height: 58px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary-800), var(--teal-500));
+      color: #fff; font-weight: 800; font-size: 1.15rem; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .doctor-info h3 { font-size: 1.05rem; font-weight: 800; color: var(--primary-800); line-height: 1.3; }
+    .doctor-info .doc-title { font-size: 0.84rem; color: var(--teal-600); font-weight: 700; }
+    .doc-rating { font-size: 0.8rem; color: var(--amber-600); font-weight: 700; }
+    .doctor-details { display: grid; gap: 0.35rem; font-size: 0.86rem; color: var(--text-muted); padding: 0.7rem 0.85rem; background: var(--bg); border-radius: 12px; }
+    .doctor-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; }
+    .doc-fee strong { font-size: 1.05rem; color: var(--primary-800); }
+    .doc-fee small { color: var(--text-muted); font-size: 0.76rem; display: block; line-height: 1; }
+    .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1.5px dashed var(--border); border-radius: 18px; padding: 2.5rem; text-align: center; color: var(--text-muted); }
+
+    .sidebar-ads { display: flex; flex-direction: column; gap: 1.15rem; position: sticky; top: 96px; }
+    .sidebar-ad-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; box-shadow: var(--shadow-sm);
+    }
+    .sponsored-highlight { border: 1.5px solid var(--amber-400); background: linear-gradient(180deg, #fffcf3 0%, #fff 55%); }
+    .sidebar-ad-graphic { background: linear-gradient(135deg, var(--primary-800), var(--teal-600)); color: #fff; border-radius: 14px; padding: 1.2rem; text-align: center; }
+    .sidebar-ad-graphic span { display: block; font-size: 1.75rem; font-weight: 800; letter-spacing: 2px; }
+    .sidebar-ad-graphic small { font-size: 0.84rem; opacity: 0.9; }
+    .sidebar-ad-card h4 { font-size: 1.02rem; font-weight: 800; color: var(--primary-800); }
+    .sidebar-ad-card p { font-size: 0.86rem; color: var(--text-muted); }
+    .ad-perks { list-style: none; font-size: 0.84rem; display: grid; gap: 0.25rem; }
+    .emergency-box { background: var(--danger-soft); border-color: rgba(220, 38, 38, 0.25); }
+    .emergency-tag { align-self: flex-start; background: var(--danger); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 0.14rem 0.6rem; border-radius: 999px; }
+    .hotline-num { background: #fff; color: var(--danger); font-weight: 800; font-size: 1rem; text-align: center; padding: 0.45rem; border-radius: 10px; border: 1px solid rgba(220, 38, 38, 0.2); }
+    .placeholder-slot { border-style: dashed; text-align: center; align-items: center; padding: 1.5rem 1.25rem; }
+    .placeholder-slot strong { color: var(--text-muted); font-size: 1.1rem; direction: ltr; }
+
+    /* المقالات */
+    .articles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+    .article-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); position: relative; }
+    .native-ad-card { border: 1.5px solid var(--amber-400); }
+    .native-ad-card .ad-badge { position: absolute; top: 12px; right: 12px; z-index: 2; }
+    .article-thumb { height: 132px; display: flex; align-items: flex-end; padding: 1rem; color: #fff; font-weight: 800; font-size: 1.05rem; }
+    .thumb-teal { background: linear-gradient(135deg, var(--teal-600), var(--primary-800)); }
+    .thumb-amber { background: linear-gradient(135deg, var(--amber-500), var(--amber-600)); }
+    .thumb-navy { background: linear-gradient(135deg, var(--primary-900), var(--primary-500)); }
+    .article-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .article-body small { color: var(--teal-600); font-weight: 700; font-size: 0.78rem; }
+    .article-body h3 { font-size: 1.02rem; font-weight: 800; color: var(--primary-800); line-height: 1.45; }
+    .article-body p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+
+    /* لوحة الألوان */
+    .theme-switcher-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; margin-bottom: 1.5rem; }
+    .theme-option { background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: 1.2rem; text-align: right; display: flex; flex-direction: column; gap: 0.5rem; transition: 0.2s ease; }
+    .theme-option:hover { border-color: var(--teal-500); }
+    .theme-option.active { border-color: var(--primary-800); box-shadow: var(--shadow-md); }
+    .swatch-row { display: flex; gap: 0.45rem; margin-bottom: 0.25rem; }
+    .swatch-row span { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.08); }
+    .theme-option strong { color: var(--primary-800); font-size: 0.96rem; }
+    .theme-option small { color: var(--text-muted); font-size: 0.82rem; }
+    .palette-details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .palette-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem; display: flex; align-items: center; gap: 0.75rem; }
+    .chip-color { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; border: 1px solid rgba(0, 0, 0, 0.08); }
+    .palette-chip strong { display: block; font-size: 0.88rem; color: var(--primary-800); }
+    .palette-chip code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--text-muted); direction: ltr; display: inline-block; }
+    .palette-chip small { display: block; font-size: 0.75rem; color: var(--text-muted); }
+
+    /* الفوتر */
+    .site-footer { background: var(--primary-900); color: rgba(255, 255, 255, 0.86); padding: 3.5rem 0 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 2rem; padding-bottom: 2.2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .footer-brand .brand-text strong { color: #fff; }
+    .footer-brand .brand-text small { color: rgba(255, 255, 255, 0.65); }
+    .footer-about { margin-top: 0.85rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.72); max-width: 38ch; }
+    .site-footer h4 { color: #fff; font-size: 1rem; margin-bottom: 0.8rem; }
+    .site-footer ul { list-style: none; display: grid; gap: 0.45rem; font-size: 0.88rem; }
+    .site-footer a:hover, .footer-link-btn:hover { color: var(--teal-400); }
+    .footer-link-btn { background: transparent; border: none; color: inherit; font-size: inherit; padding: 0; }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.25rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.6); }
+
+    /* المودالات */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 29, 48, 0.58); backdrop-filter: blur(4px);
+      display: grid; place-items: center; padding: 1rem; z-index: 120;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-dialog {
+      background: var(--surface); border-radius: 22px; width: min(520px, 100%);
+      box-shadow: var(--shadow-lg); overflow: hidden; transform: translateY(10px); transition: transform 0.2s ease;
+    }
+    .modal-backdrop.open .modal-dialog { transform: translateY(0); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 1.15rem 1.4rem; border-bottom: 1px solid var(--border); background: var(--bg); }
+    .modal-head h3 { font-size: 1.1rem; font-weight: 800; color: var(--primary-800); }
+    .modal-close { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 1.25rem; line-height: 1; }
+    .modal-form, .modal-body-pad { padding: 1.4rem; display: grid; gap: 0.95rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--primary-800); }
+    .form-group input, .form-group select { border: 1.5px solid var(--border); border-radius: 11px; padding: 0.62rem 0.85rem; font-size: 0.92rem; color: var(--text); background: #fff; outline: none; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--teal-500); }
+    .modal-success { padding: 2rem 1.5rem; text-align: center; display: grid; gap: 0.7rem; justify-items: center; }
+    .modal-success[hidden] { display: none; }
+    .success-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-600); display: grid; place-items: center; font-size: 1.7rem; font-weight: 800; }
+
+    /* زر عائم لتغيير الألوان */
+    .floating-palette-btn {
+      position: fixed; bottom: 20px; left: 20px; z-index: 80;
+      background: var(--primary-800); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px; padding: 0.55rem 1.05rem; font-size: 0.86rem; font-weight: 700;
+      box-shadow: var(--shadow-lg); display: inline-flex; align-items: center; gap: 0.45rem; transition: 0.2s ease;
+    }
+    .floating-palette-btn:hover { transform: translateY(-2px); background: var(--teal-600); }
+
+    /* زر واتساب عائم */
+    .floating-whatsapp-btn {
+      position: fixed; bottom: 20px; right: 20px; z-index: 80;
+      background: #25d366; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px; padding: 0.55rem 1.05rem; font-size: 0.86rem; font-weight: 700;
+      box-shadow: var(--shadow-lg); display: inline-flex; align-items: center; gap: 0.45rem; transition: 0.2s ease;
+    }
+    .floating-whatsapp-btn:hover { transform: translateY(-2px); background: #1ebe5d; }
+    .creator-link { color: #5eead4; font-weight: 700; }
+    .creator-link:hover { text-decoration: underline; }
+
+    /* التجاوب مع الشاشات */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 440px; margin-inline: auto; }
+      .ads-grid, .specialties-grid, .articles-grid, .theme-switcher-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .clinics-layout { grid-template-columns: 1fr; }
+      .sidebar-ads { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      .palette-details, .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 980px) {
+      .main-nav {
+        display: none; position: absolute; top: 76px; right: 0; left: 0;
+        background: var(--surface); border-bottom: 1px solid var(--border);
+        flex-direction: column; padding: 1rem 4%; gap: 0.75rem; box-shadow: var(--shadow-md);
+      }
+      .main-nav.open { display: flex; }
+      .mobile-menu-btn { display: flex; }
+      .header-actions .btn-outline-sm { display: none; }
+    }
+
+    @media (max-width: 780px) {
+      .hero-search { grid-template-columns: 1fr; }
+      .search-field { border-inline-end: none; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+      .search-field:nth-of-type(2) { border-bottom: none; }
+      .ads-grid, .specialties-grid, .doctors-grid, .articles-grid,
+      .theme-switcher-cards, .palette-details, .footer-grid, .form-row { grid-template-columns: 1fr; }
+      .floating-top { left: 8px; }
+      .floating-bottom { right: 8px; }
+      .floating-palette-btn { width: 44px; height: 44px; padding: 0; justify-content: center; bottom: 14px; left: 14px; }
+      .floating-palette-btn span { display: none; }
+      .floating-whatsapp-btn { width: 44px; height: 44px; padding: 0; justify-content: center; bottom: 14px; right: 14px; }
+      .floating-whatsapp-btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ad-bar" id="topAdBar">
+    <div class="container top-ad-content">
+      <div class="top-ad-text">
+        <span class="ad-pill">إعلان مميز</span>
+        <span>خصم <strong>25%</strong> على رسم المخ الكهربائي (EEG) والرنين المغناطيسي 3 تسلا عند الحجز عبر الموقع هذا الأسبوع</span>
+      </div>
+      <div class="top-ad-actions">
+        <button class="btn-link-light" data-open-ad-modal="offer">احجز العرض</button>
+        <button class="icon-close-light" id="closeTopAd" aria-label="إغلاق الإعلان">×</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand" aria-label="نيورو كير الصفحة الرئيسية">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+            <path d="M20 7C14.5 7 10 11 10 16.5C10 18.2 10.5 19.7 11.3 21C10.5 22.3 10 23.8 10 25.5C10 30 13.7 33 18.2 33H20V7Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M20 7C25.5 7 30 11 30 16.5C30 18.2 29.5 19.7 28.7 21C29.5 22.3 30 23.8 30 25.5C30 30 26.3 33 21.8 33H20V7Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="15.5" cy="16" r="1.8" fill="currentColor"/>
+            <circle cx="24.5" cy="16" r="1.8" fill="currentColor"/>
+            <circle cx="16.5" cy="24.5" r="1.8" fill="currentColor"/>
+            <circle cx="23.5" cy="24.5" r="1.8" fill="currentColor"/>
+            <path d="M15.5 16H24.5M16.5 24.5H23.5M15.5 16L16.5 24.5M24.5 16L23.5 24.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>نيورو كير</strong>
+          <small>عيادات المخ والأعصاب</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a>
+        <a href="#ads">الإعلانات والعروض</a>
+        <a href="#specialties">التخصصات</a>
+        <a href="#clinics">الأطباء والعيادات</a>
+        <a href="#articles">مقالات طبية</a>
+        <a href="#palette">الألوان</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline-sm" id="openAdvertiseBtn">أعلن معنا</button>
+        <button class="btn btn-primary-sm" data-book-doctor="">احجز موعدك</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="status-dot"></span>
+            منصة متخصصة في طب المخ والأعصاب وجراحة العمود الفقري
+          </div>
+          <h1>رعاية دقيقة لصحة <span class="text-accent">الدماغ والأعصاب</span> بأحدث التقنيات</h1>
+          <p class="hero-lead">
+            تصفح أفضل عيادات واستشاريي المخ والأعصاب، اكتشف أحدث الإعلانات والعروض الطبية من مراكز الأشعة والعلاج الطبيعي، واحجز موعدك خلال ثوانٍ.
+          </p>
+
+          <form class="hero-search" id="heroSearchForm">
+            <div class="search-field">
+              <label for="searchSpecialty">التخصص</label>
+              <select id="searchSpecialty">
+                <option value="all">جميع التخصصات</option>
+                <option value="headache">الصداع والصداع النصفي</option>
+                <option value="stroke">الجلطات الدماغية</option>
+                <option value="epilepsy">الصرع وكهرباء المخ</option>
+                <option value="spine">الأعصاب والعمود الفقري</option>
+                <option value="memory">الذاكرة والألزهايمر</option>
+                <option value="pediatric">مخ وأعصاب أطفال</option>
+              </select>
+            </div>
+            <div class="search-field">
+              <label for="searchCity">المدينة / المنطقة</label>
+              <select id="searchCity">
+                <option value="all">كل المناطق</option>
+                <option value="cairo">القاهرة</option>
+                <option value="giza">الجيزة</option>
+                <option value="alex">الإسكندرية</option>
+                <option value="mansoura">المنصورة</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">ابحث عن عيادة</button>
+          </form>
+
+          <div class="hero-stats">
+            <div class="stat"><strong>+120</strong><span>استشاري متخصص</span></div>
+            <div class="stat"><strong>+45</strong><span>مركز أشعة وتخطيط</span></div>
+            <div class="stat"><strong>24/7</strong><span>إرشادات الطوارئ</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="neural-card">
+            <div class="neural-bg-glow"></div>
+            <svg viewBox="0 0 380 340" class="neural-svg" role="img" aria-label="رسم توضيحي لشبكة عصبية ودماغ بشري">
+              <defs>
+                <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--teal-400)" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="var(--primary-500)" stop-opacity="0.85" />
+                </linearGradient>
+                <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--amber-400)" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="var(--amber-400)" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="190" cy="170" r="145" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="6 8" />
+              <circle cx="190" cy="170" r="112" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+              <path d="M188 70 C142 70 105 98 100 140 C82 152 78 182 93 203 C95 232 120 256 150 256 C160 268 175 272 188 265 Z" fill="rgba(20, 184, 166, 0.14)" stroke="url(#brainGrad)" stroke-width="2.5" />
+              <path d="M192 70 C238 70 275 98 280 140 C298 152 302 182 287 203 C285 232 260 256 230 256 C220 268 205 272 192 265 Z" fill="rgba(20, 184, 166, 0.14)" stroke="url(#brainGrad)" stroke-width="2.5" />
+              <g stroke="rgba(94, 234, 212, 0.55)" stroke-width="1.6" stroke-linecap="round">
+                <line x1="142" y1="125" x2="174" y2="155" /><line x1="174" y1="155" x2="145" y2="195" />
+                <line x1="145" y1="195" x2="122" y2="165" /><line x1="122" y1="165" x2="142" y2="125" />
+                <line x1="145" y1="195" x2="170" y2="230" /><line x1="238" y1="125" x2="206" y2="155" />
+                <line x1="206" y1="155" x2="235" y2="195" /><line x1="235" y1="195" x2="258" y2="165" />
+                <line x1="258" y1="165" x2="238" y2="125" /><line x1="235" y1="195" x2="210" y2="230" />
+                <line x1="174" y1="155" x2="206" y2="155" stroke-dasharray="4 4" />
+                <line x1="170" y1="230" x2="210" y2="230" stroke-dasharray="4 4" />
+              </g>
+              <circle cx="174" cy="155" r="14" fill="url(#nodeGlow)" />
+              <circle cx="235" cy="195" r="14" fill="url(#nodeGlow)" />
+              <circle cx="142" cy="125" r="5" fill="#5EEAD4" /><circle cx="174" cy="155" r="6" fill="#FBBF24" />
+              <circle cx="122" cy="165" r="4.5" fill="#5EEAD4" /><circle cx="145" cy="195" r="5.5" fill="#5EEAD4" />
+              <circle cx="170" cy="230" r="4.5" fill="#5EEAD4" /><circle cx="238" cy="125" r="5" fill="#5EEAD4" />
+              <circle cx="206" cy="155" r="5.5" fill="#5EEAD4" /><circle cx="258" cy="165" r="4.5" fill="#5EEAD4" />
+              <circle cx="235" cy="195" r="6" fill="#FBBF24" /><circle cx="210" cy="230" r="4.5" fill="#5EEAD4" />
+            </svg>
+            <div class="floating-badge floating-top">
+              <span class="badge-icon">⚡</span>
+              <div><strong>رسم مخ وأعصاب EEG / EMG</strong><small>نتائج دقيقة خلال 24 ساعة</small></div>
+            </div>
+            <div class="floating-badge floating-bottom">
+              <span class="badge-icon">⭐</span>
+              <div><strong>تقييم 4.9 / 5.0</strong><small>من أكثر من 3,400 مريض</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ad-banner-section">
+      <div class="container">
+        <div class="leaderboard-ad" role="region" aria-label="إعلان ممول">
+          <div class="ad-meta-row">
+            <span class="ad-badge">مساحة إعلانية • إعلان ممول</span>
+            <span class="ad-size-hint">970 × 120 / Banner</span>
+          </div>
+          <div class="leaderboard-ad-body">
+            <div class="ad-brand-icon" aria-hidden="true">MRI</div>
+            <div class="ad-copy">
+              <h3>مركز الدقة للرنين المغناطيسي والأشعة العصبية — جهاز 3 Tesla المفتوح</h3>
+              <p>مريح لمرضى القلق والأماكن المغلقة • تقارير معتمدة من استشاريي أشعة المخ والأعصاب • فحص فوري بدون انتظار.</p>
+            </div>
+            <div class="ad-cta-group">
+              <span class="ad-discount">خصم 20%</span>
+              <button class="btn btn-amber" data-open-ad-modal="mri">تفاصيل الإعلان</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ads">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">منصة الإعلانات الطبية</span>
+            <h2>أحدث الإعلانات وعروض العيادات</h2>
+            <p>مساحات إعلانية واضحة ومنظمة للعيادات، مراكز الأشعة، المختبرات، والعلاج الطبيعي دون إزعاج لتجربة المريض.</p>
+          </div>
+          <div class="filter-pills" id="adFilters" role="tablist" aria-label="تصفية الإعلانات">
+            <button class="pill active" data-ad-filter="all">الكل</button>
+            <button class="pill" data-ad-filter="clinic">عيادات</button>
+            <button class="pill" data-ad-filter="scan">أشعة وتشخيص</button>
+            <button class="pill" data-ad-filter="rehab">علاج طبيعي</button>
+          </div>
+        </div>
+        <div class="ads-grid" id="adsGrid"></div>
+        <div class="advertise-cta">
+          <div>
+            <span class="ad-pill dark">لأصحاب العيادات والمراكز الطبية</span>
+            <h3>هل لديك عيادة مخ وأعصاب أو مركز أشعة وتريد الوصول لمرضى جدد؟</h3>
+            <p>نوفر باقات إعلانية مرنة: بانر علوي، بطاقة مميزة في نتائج البحث، وإعلانات داخل المقالات التوعوية.</p>
+          </div>
+          <button class="btn btn-primary" data-trigger-advertise>اطلب باقة إعلانية الآن</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specialties">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">تخصصاتنا الدقيقة</span>
+          <h2>كل ما يتعلق بصحة الدماغ والأعصاب في مكان واحد</h2>
+          <p>اختر التخصص للوصول مباشرة إلى الأطباء والعيادات المعتمدة.</p>
+        </div>
+        <div class="specialties-grid">
+          <button class="specialty-card" data-jump-specialty="headache"><div class="spec-icon">🧠</div><h3>الصداع والصداع النصفي</h3><p>تشخيص وعلاج الشقيقة والصداع المزمن وبروتوكولات الوقاية الحديثة.</p><span class="spec-link">استعرض العيادات ←</span></button>
+          <button class="specialty-card" data-jump-specialty="stroke"><div class="spec-icon">💓</div><h3>الجلطات الدماغية</h3><p>الوقاية والمتابعة الدقيقة وبرامج إعادة التأهيل بعد السكتات الدماغية.</p><span class="spec-link">استعرض العيادات ←</span></button>
+          <button class="specialty-card" data-jump-specialty="epilepsy"><div class="spec-icon">⚡</div><h3>الصرع وكهرباء المخ</h3><p>رسم مخ رقمي وفحص اضطرابات الوعي والتشنجات لجميع الأعمار.</p><span class="spec-link">استعرض العيادات ←</span></button>
+          <button class="specialty-card" data-jump-specialty="spine"><div class="spec-icon">🦴</div><h3>العمود الفقري والأعصاب الطرفية</h3><p>علاج الانزلاق الغضروفي وعرق النسا والتهاب الأعصاب وتنميل الأطراف.</p><span class="spec-link">استعرض العيادات ←</span></button>
+          <button class="specialty-card" data-jump-specialty="memory"><div class="spec-icon">💡</div><h3>الذاكرة والألزهايمر</h3><p>تقييم القدرات الإدراكية ومتابعة حالات النسيان واضطرابات الشيخوخة.</p><span class="spec-link">استعرض العيادات ←</span></button>
+          <button class="specialty-card" data-jump-specialty="pediatric"><div class="spec-icon">👶</div><h3>مخ وأعصاب الأطفال</h3><p>متابعة النمو العصبي وتأخر النطق والحركة وتشنجات الأطفال.</p><span class="spec-link">استعرض العيادات ←</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="clinics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">دليل الأطباء</span>
+            <h2>نخبة عيادات واستشاريي المخ والأعصاب</h2>
+            <p id="clinicsCountText">عرض جميع العيادات المتاحة للحجز الفوري.</p>
+          </div>
+          <div class="inline-filters">
+            <select id="clinicSpecialtyFilter" aria-label="تصفية حسب التخصص">
+              <option value="all">كل التخصصات</option>
+              <option value="headache">الصداع والصداع النصفي</option>
+              <option value="stroke">الجلطات الدماغية</option>
+              <option value="epilepsy">الصرع وكهرباء المخ</option>
+              <option value="spine">الأعصاب والعمود الفقري</option>
+              <option value="memory">الذاكرة والألزهايمر</option>
+              <option value="pediatric">مخ وأعصاب أطفال</option>
+            </select>
+            <select id="clinicCityFilter" aria-label="تصفية حسب المدينة">
+              <option value="all">كل المدن</option>
+              <option value="cairo">القاهرة</option>
+              <option value="giza">الجيزة</option>
+              <option value="alex">الإسكندرية</option>
+              <option value="mansoura">المنصورة</option>
+            </select>
+          </div>
+        </div>
+        <div class="clinics-layout">
+          <div class="doctors-grid" id="doctorsGrid"></div>
+          <aside class="sidebar-ads" aria-label="مساحات إعلانية جانبية">
+            <div class="sidebar-ad-card sponsored-highlight">
+              <span class="ad-badge">إعلان جانبي • Sponsored</span>
+              <div class="sidebar-ad-graphic"><span>EEG</span><small>تخطيط المخ بالفيديو</small></div>
+              <h4>عيادة النور لتشخيص كهرباء المخ</h4>
+              <p>باقة متكاملة: رسم مخ مطوّل + تخطيط عضلات وأعصاب + قراءة استشاري في نفس اليوم.</p>
+              <ul class="ad-perks"><li>✓ أجهزة ألمانية حديثة</li><li>✓ قسم خاص للأطفال</li><li>✓ خصم 15% لحجوزات الموقع</li></ul>
+              <button class="btn btn-amber btn-block" data-open-ad-modal="eeg">احجز الباقة</button>
+            </div>
+            <div class="sidebar-ad-card emergency-box">
+              <span class="emergency-tag">إرشاد عاجل</span>
+              <h4>علامات الجلطة الدماغية (FAST)</h4>
+              <p>تلعثم بالكلام، تدلي أحد جانبي الوجه، أو ضعف مفاجئ بالذراع؟ لا تنتظر وتوجه للطوارئ فوراً.</p>
+              <div class="hotline-num">📞 123 — الإسعاف</div>
+            </div>
+            <div class="sidebar-ad-card placeholder-slot">
+              <span class="ad-badge muted">مساحة إعلانية شاغرة</span>
+              <strong>300 × 250</strong>
+              <p>اعرض إعلان عيادتك أو مركزك هنا أمام آلاف الباحثين شهرياً.</p>
+              <button class="btn btn-outline-sm" data-trigger-advertise>احجز المساحة</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">التوعية الطبية</span>
+          <h2>مقالات ونصائح للحفاظ على صحة جهازك العصبي</h2>
+        </div>
+        <div class="articles-grid">
+          <article class="article-card">
+            <div class="article-thumb thumb-teal"><span>الصداع النصفي</span></div>
+            <div class="article-body">
+              <small>4 دقائق قراءة • د. أحمد الشافعي</small>
+              <h3>متى يكون الصداع مؤشراً يستدعي زيارة طبيب المخ والأعصاب؟</h3>
+              <p>تعرف على الفروق بين الصداع التوتري والشقيقة والعلامات التحذيرية التي لا يجب تجاهلها.</p>
+            </div>
+          </article>
+          <article class="article-card native-ad-card">
+            <span class="ad-badge">محتوى إعلاني مدعوم</span>
+            <div class="article-thumb thumb-amber"><span>إعلان • علاج طبيعي</span></div>
+            <div class="article-body">
+              <small>مركز خطوة للتأهيل العصبي والحركي</small>
+              <h3>برامج متخصصة لإعادة التأهيل بعد الجلطات وإصابات الأعصاب</h3>
+              <p>جلسات علاج طبيعي وتأهيل توازني تحت إشراف أطباء متخصصين مع أول تقييم مجاني.</p>
+              <button class="btn btn-amber btn-sm" data-open-ad-modal="rehab">تعرف على العرض</button>
+            </div>
+          </article>
+          <article class="article-card">
+            <div class="article-thumb thumb-navy"><span>صحة الأعصاب</span></div>
+            <div class="article-body">
+              <small>5 دقائق قراءة • د. سارة المنشاوي</small>
+              <h3>أسباب تنميل اليدين والقدمين وعلاقته بنقص فيتامين B12</h3>
+              <p>دليل مبسط لفهم اعتلال الأعصاب الطرفية وطرق الوقاية والتشخيص المبكر.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="palette">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">الهوية البصرية</span>
+          <h2>لوحة الألوان المختارة لعيادات المخ والأعصاب</h2>
+          <p>تم اختيار ألوان هادئة وموثوقة ومريحة للعين، ويمكنك تجربة 3 لوحات ألوان طبية مختلفة مباشرة:</p>
+        </div>
+        <div class="theme-switcher-cards" role="group" aria-label="اختر لوحة الألوان">
+          <button class="theme-option active" data-set-theme="calm-navy">
+            <div class="swatch-row"><span style="background:#0F2942"></span><span style="background:#0D9488"></span><span style="background:#D97706"></span><span style="background:#F4F8FA"></span></div>
+            <strong>1. كحلي طبي + فيروزي هادئ (المُوصى به)</strong>
+            <small>ثقة طبية، هدوء بصري، وتمييز واضح للإعلانات بالعنبر الدافئ.</small>
+          </button>
+          <button class="theme-option" data-set-theme="serene-indigo">
+            <div class="swatch-row"><span style="background:#1E2A5E"></span><span style="background:#4F46E5"></span><span style="background:#0EA5E9"></span><span style="background:#F5F7FF"></span></div>
+            <strong>2. نيلي علمي + سماوي عصبي</strong>
+            <small>طابع تكنولوجي حديث يلائم مراكز الأشعة وتشخيص الدماغ.</small>
+          </button>
+          <button class="theme-option" data-set-theme="sage-clinic">
+            <div class="swatch-row"><span style="background:#134E4A"></span><span style="background:#16A34A"></span><span style="background:#CA8A04"></span><span style="background:#F4FAF7"></span></div>
+            <strong>3. أخضر عيادي + ذهبي ناعم</strong>
+            <small>إحساس طبيعي بالطمأنينة والعلاج وإعادة التأهيل العصبي.</small>
+          </button>
+        </div>
+        <div class="palette-details" id="paletteDetails"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
+              <path d="M20 7C14.5 7 10 11 10 16.5C10 18.2 10.5 19.7 11.3 21C10.5 22.3 10 23.8 10 25.5C10 30 13.7 33 18.2 33H20V7Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M20 7C25.5 7 30 11 30 16.5C30 18.2 29.5 19.7 28.7 21C29.5 22.3 30 23.8 30 25.5C30 30 26.3 33 21.8 33H20V7Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text"><strong>نيورو كير</strong><small>عيادات وإعلانات المخ والأعصاب</small></span>
+        </div>
+        <p class="footer-about">منصة رقمية متخصصة تجمع أفضل عيادات المخ والأعصاب ومراكز التشخيص والإعلانات الطبية الموثوقة في تجربة هادئة وسهلة الاستخدام.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul><li><a href="#home">الرئيسية</a></li><li><a href="#ads">الإعلانات والعروض</a></li><li><a href="#clinics">الأطباء والعيادات</a></li><li><a href="#palette">لوحة الألوان</a></li></ul>
+      </div>
+      <div>
+        <h4>للمعلنين والعيادات</h4>
+        <ul><li><button class="footer-link-btn" data-trigger-advertise>إضافة إعلان جديد</button></li><li><a href="#ads">المساحات الإعلانية</a></li><li><a href="#articles">مقالات مدعومة</a></li></ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li>💬 واتساب: <a class="creator-link" href="https://wa.me/201123470197" target="_blank" rel="noopener noreferrer" dir="ltr">01123470197</a></li>
+          <li>✉️ info@neurocare-clinics.example</li>
+          <li>📍 القاهرة • الجيزة • الإسكندرية</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 نيورو كير — جميع الحقوق محفوظة</span>
+      <span>تصميم وتطوير: <strong>إيمان صلاح رشاد</strong> • واتساب: <a class="creator-link" href="https://wa.me/201123470197" target="_blank" rel="noopener noreferrer" dir="ltr">01123470197</a></span>
+    </div>
+  </footer>
+
+  <!-- مودال الحجز -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal-head">
+        <h3 id="bookingModalTitle">حجز موعد في العيادة</h3>
+        <button class="modal-close" data-close-modal="bookingModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="bookingForm" class="modal-form">
+        <div class="form-group"><label for="bookDoctorSelect">اختر الطبيب / العيادة</label><select id="bookDoctorSelect" required></select></div>
+        <div class="form-row">
+          <div class="form-group"><label for="patientName">الاسم الكامل</label><input type="text" id="patientName" placeholder="مثال: محمد علي" required /></div>
+          <div class="form-group"><label for="patientPhone">رقم الهاتف</label><input type="tel" id="patientPhone" placeholder="01XXXXXXXXX" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="bookDate">التاريخ المفضل</label><input type="date" id="bookDate" required /></div>
+          <div class="form-group"><label for="visitType">نوع الكشف</label><select id="visitType"><option>كشف جديد</option><option>استشارة / متابعة</option><option>فحص / رسم مخ</option></select></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">تأكيد الحجز الآن</button>
+      </form>
+      <div id="bookingSuccess" class="modal-success" hidden>
+        <div class="success-icon">✓</div>
+        <h4>تم تسجيل طلب الحجز بنجاح!</h4>
+        <p id="bookingSuccessText"></p>
+        <button class="btn btn-primary" data-close-modal="bookingModal">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تفاصيل الإعلان -->
+  <div class="modal-backdrop" id="adDetailModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="adDetailTitle">
+      <div class="modal-head">
+        <h3 id="adDetailTitle">تفاصيل الإعلان</h3>
+        <button class="modal-close" data-close-modal="adDetailModal" aria-label="إغلاق">×</button>
+      </div>
+      <div id="adDetailBody" class="modal-body-pad"></div>
+    </div>
+  </div>
+
+  <!-- مودال أعلن معنا -->
+  <div class="modal-backdrop" id="advertiseModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="advertiseTitle">
+      <div class="modal-head">
+        <h3 id="advertiseTitle">أضف إعلان عيادتك أو مركزك</h3>
+        <button class="modal-close" data-close-modal="advertiseModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="advertiseForm" class="modal-form">
+        <div class="form-group"><label for="adCenterName">اسم العيادة أو المركز الطبي</label><input type="text" id="adCenterName" placeholder="مثال: مركز الشفاء للمخ والأعصاب" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label for="adPlacement">نوع المساحة الإعلانية</label><select id="adPlacement"><option>بانر رئيسي أعلى الموقع</option><option>بطاقة عرض مميزة</option><option>إعلان جانبي في دليل الأطباء</option><option>مقال طبي مدعوم</option></select></div>
+          <div class="form-group"><label for="adPhone">رقم التواصل</label><input type="tel" id="adPhone" placeholder="01XXXXXXXXX" required /></div>
+        </div>
+        <div class="form-group"><label for="adHeadline">عنوان الإعلان</label><input type="text" id="adHeadline" placeholder="مثال: خصم 20% على الكشف ورسم المخ هذا الشهر" required /></div>
+        <button type="submit" class="btn btn-amber btn-block">إضافة الإعلان للمعاينة الفورية</button>
+      </form>
+      <div id="advertiseSuccess" class="modal-success" hidden>
+        <div class="success-icon">✓</div>
+        <h4>تم نشر معاينة إعلانك بنجاح!</h4>
+        <p>تمت إضافة إعلانك مباشرة إلى قسم «الإعلانات والعروض» لمعاينة شكله داخل الموقع.</p>
+        <button class="btn btn-primary" data-close-modal="advertiseModal">عرض الإعلانات</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="floating-whatsapp-btn" href="https://wa.me/201123470197" target="_blank" rel="noopener noreferrer" title="تواصل عبر واتساب مع إيمان صلاح رشاد">💬 <span>واتساب: 01123470197</span></a>
+  <button class="floating-palette-btn" id="floatingPaletteBtn" title="تغيير ألوان الموقع">🎨 <span>تغيير الألوان</span></button>
+
+  <script>
+    const adsData = [
+      { id: 'mri', category: 'scan', featured: true, badge: 'إعلان ممول', offer: 'خصم 20%', title: 'مركز الدقة للرنين المغناطيسي المفتوح (3 Tesla)', desc: 'أحدث أجهزة تصوير المخ والفقرات بدون قلق من الأماكن المغلقة، مع تسليم فوري للتقرير.', location: 'مدينة نصر، القاهرة', phone: '0100-555-0192', validUntil: 'سارٍ حتى نهاية الشهر' },
+      { id: 'offer', category: 'clinic', featured: true, badge: 'عرض حصري', offer: 'خصم 25%', title: 'باقة فحص الصداع المزمن والصداع النصفي', desc: 'تشمل كشف استشاري مخ وأعصاب + قياس ضغط + خطة علاج وقائية ومتابعة لمدة أسبوعين.', location: 'المهندسين، الجيزة', phone: '0111-444-0188', validUntil: 'لفترة محدودة' },
+      { id: 'eeg', category: 'scan', featured: false, badge: 'إعلان مميز', offer: 'خصم 15%', title: 'عيادة النور لتخطيط كهرباء المخ والأعصاب (EEG / EMG)', desc: 'فحوصات رقمية عالية الدقة للأطفال والكبار بإشراف أساتذة جامعات في طب الأعصاب.', location: 'سموحة، الإسكندرية', phone: '0122-333-0144', validUntil: 'متاح يومياً' },
+      { id: 'rehab', category: 'rehab', featured: false, badge: 'إعلان ممول', offer: 'تقييم مجاني', title: 'مركز خطوة لإعادة التأهيل العصبي والحركي', desc: 'برامج متخصصة بعد الجلطات الدماغية، التهاب الأعصاب، وخشونة الفقرات.', location: 'المعادي، القاهرة', phone: '0109-888-0177', validUntil: 'لأول 50 حاجزاً' },
+      { id: 'spine-ad', category: 'clinic', featured: false, badge: 'إعلان عيادة', offer: 'كشف + أشعة', title: 'عيادات العمود الفقري والأعصاب الطرفية', desc: 'علاج الانزلاق الغضروفي وعرق النسا بالتردد الحراري والتدخل المحدود بدون جراحة.', location: 'حي الجامعة، المنصورة', phone: '0106-222-0133', validUntil: 'الحجز المسبق مطلوب' },
+      { id: 'sleep-ad', category: 'scan', featured: false, badge: 'إعلان ممول', offer: 'خصم 10%', title: 'وحدة اضطرابات النوم والدوار والاتزان', desc: 'دراسة نوم كاملة وتشخيص أسباب الدوخة المتكررة وطنين الأذن المرتبط بالأعصاب.', location: 'مصر الجديدة، القاهرة', phone: '0155-777-0166', validUntil: 'متاح الآن' }
+    ];
+
+    const doctorsData = [
+      { id: 'dr-ahmed', initials: 'أش', name: 'د. أحمد الشافعي', title: 'استشاري مخ وأعصاب وصداع نصفي', specialty: 'headache', specialtyLabel: 'الصداع والصداع النصفي', city: 'cairo', cityLabel: 'القاهرة — مصر الجديدة', rating: '4.9', reviews: 412, fee: '550 ج.م', waitTime: '20 دقيقة' },
+      { id: 'dr-sara', initials: 'سم', name: 'د. سارة المنشاوي', title: 'أستاذ مساعد الأعصاب والعمود الفقري', specialty: 'spine', specialtyLabel: 'الأعصاب والعمود الفقري', city: 'giza', cityLabel: 'الجيزة — المهندسين', rating: '4.8', reviews: 328, fee: '500 ج.م', waitTime: '15 دقيقة' },
+      { id: 'dr-khaled', initials: 'خع', name: 'د. خالد عبد الرحمن', title: 'استشاري السكتات والجلطات الدماغية', specialty: 'stroke', specialtyLabel: 'الجلطات الدماغية', city: 'cairo', cityLabel: 'القاهرة — المعادي', rating: '4.9', reviews: 506, fee: '600 ج.م', waitTime: '25 دقيقة' },
+      { id: 'dr-mona', initials: 'مف', name: 'د. منى فوزي', title: 'استشاري الصرع وتخطيط كهرباء المخ', specialty: 'epilepsy', specialtyLabel: 'الصرع وكهرباء المخ', city: 'alex', cityLabel: 'الإسكندرية — سموحة', rating: '4.9', reviews: 274, fee: '450 ج.م', waitTime: '15 دقيقة' },
+      { id: 'dr-tamer', initials: 'تن', name: 'د. تامر نصار', title: 'استشاري اضطرابات الذاكرة والألزهايمر', specialty: 'memory', specialtyLabel: 'الذاكرة والألزهايمر', city: 'mansoura', cityLabel: 'المنصورة — حي الجامعة', rating: '4.8', reviews: 195, fee: '400 ج.م', waitTime: '20 دقيقة' },
+      { id: 'dr-nadia', initials: 'نح', name: 'د. نادية حسن', title: 'استشاري مخ وأعصاب الأطفال', specialty: 'pediatric', specialtyLabel: 'مخ وأعصاب أطفال', city: 'giza', cityLabel: 'الجيزة — الشيخ زايد', rating: '5.0', reviews: 361, fee: '550 ج.م', waitTime: '10 دقائق' }
+    ];
+
+    const palettesMeta = {
+      'calm-navy': [
+        { name: 'كحلي طبي أساسي', hex: '#0F2942', role: 'العناوين والهيدر والثقة الطبية' },
+        { name: 'فيروزي عصبي هادئ', hex: '#0D9488', role: 'الأزرار الرئيسية والروابط' },
+        { name: 'عنبر دافئ للإعلانات', hex: '#D97706', role: 'تمييز الإعلانات والعروض' },
+        { name: 'خلفية جليدية ناعمة', hex: '#F4F8FA', role: 'مريحة للعين ومرضى الصداع' }
+      ],
+      'serene-indigo': [
+        { name: 'نيلي علمي عميق', hex: '#1E2A5E', role: 'الهيدر والعناوين الرئيسية' },
+        { name: 'سماوي تقني حديث', hex: '#0EA5E9', role: 'الأزرار والتنقل' },
+        { name: 'بنفسجي للإعلانات', hex: '#8B5CF6', role: 'شارات الإعلانات والعروض' },
+        { name: 'خلفية فاتحة هادئة', hex: '#F5F7FF', role: 'وضوح عالٍ للمحتوى الطبي' }
+      ],
+      'sage-clinic': [
+        { name: 'أخضر داكن عيادي', hex: '#134E4A', role: 'الاستقرار والاطمئنان' },
+        { name: 'أخضر علاجي حيوي', hex: '#16A34A', role: 'الأزرار وعلامات التحقق' },
+        { name: 'ذهبي دافئ ناعم', hex: '#CA8A04', role: 'تمييز الباقات والعروض' },
+        { name: 'خلفية نعناع خفيفة', hex: '#F4FAF7', role: 'إحساس بالهدوء والتعافي' }
+      ]
+    };
+
+    const themeOrder = ['calm-navy', 'serene-indigo', 'sage-clinic'];
+    const adsGrid = document.getElementById('adsGrid');
+    const doctorsGrid = document.getElementById('doctorsGrid');
+    const clinicsCountText = document.getElementById('clinicsCountText');
+    const clinicSpecialtyFilter = document.getElementById('clinicSpecialtyFilter');
+    const clinicCityFilter = document.getElementById('clinicCityFilter');
+    const bookDoctorSelect = document.getElementById('bookDoctorSelect');
+    const paletteDetails = document.getElementById('paletteDetails');
+
+    function renderAds(filter = 'all') {
+      const list = filter === 'all' ? adsData : adsData.filter(ad => ad.category === filter);
+      adsGrid.innerHTML = list.map(ad => `
+        <article class="ad-card ${ad.featured ? 'featured' : ''}">
+          <div class="ad-card-top"><span class="ad-badge">${ad.badge}</span><span class="ad-offer-tag">${ad.offer}</span></div>
+          <h3>${ad.title}</h3>
+          <p>${ad.desc}</p>
+          <div class="ad-card-meta"><span>📍 ${ad.location}</span><span>🗓 ${ad.validUntil}</span></div>
+          <div class="ad-card-actions">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--primary-800);direction:ltr">${ad.phone}</span>
+            <button class="btn ${ad.featured ? 'btn-amber' : 'btn-primary'} btn-sm" data-open-ad-modal="${ad.id}">عرض التفاصيل</button>
+          </div>
+        </article>`).join('');
+      adsGrid.querySelectorAll('[data-open-ad-modal]').forEach(btn => btn.addEventListener('click', () => openAdDetail(btn.dataset.openAdModal)));
+    }
+
+    function renderDoctors() {
+      const spec = clinicSpecialtyFilter.value;
+      const city = clinicCityFilter.value;
+      const filtered = doctorsData.filter(doc => (spec === 'all' || doc.specialty === spec) && (city === 'all' || doc.city === city));
+      if (filtered.length === 0) {
+        clinicsCountText.textContent = 'لا توجد عيادات مطابقة للتصفية الحالية.';
+        doctorsGrid.innerHTML = `<div class="empty-state"><p>لم يتم العثور على عيادات بهذا الاختيار.</p><button class="btn btn-outline-sm" id="resetFiltersBtn" style="margin-top:0.8rem">إعادة عرض الكل</button></div>`;
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => { clinicSpecialtyFilter.value = 'all'; clinicCityFilter.value = 'all'; renderDoctors(); });
+        return;
+      }
+      clinicsCountText.textContent = `عرض ${filtered.length} من أصل ${doctorsData.length} عيادات متاحة للحجز الفوري.`;
+      doctorsGrid.innerHTML = filtered.map(doc => `
+        <article class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar" aria-hidden="true">${doc.initials}</div>
+            <div class="doctor-info"><h3>${doc.name}</h3><div class="doc-title">${doc.title}</div><div class="doc-rating">⭐ ${doc.rating} (${doc.reviews} تقييم)</div></div>
+          </div>
+          <div class="doctor-details">
+            <span>🩺 التخصص: <strong>${doc.specialtyLabel}</strong></span>
+            <span>📍 العنوان: ${doc.cityLabel}</span>
+            <span>⏱ متوسط الانتظار: ${doc.waitTime}</span>
+          </div>
+          <div class="doctor-footer">
+            <div class="doc-fee"><small>سعر الكشف</small><strong>${doc.fee}</strong></div>
+            <button class="btn btn-primary btn-sm" data-book-doctor="${doc.id}">احجز موعد</button>
+          </div>
+        </article>`).join('');
+      doctorsGrid.querySelectorAll('[data-book-doctor]').forEach(btn => btn.addEventListener('click', () => openBookingModal(btn.dataset.bookDoctor)));
+    }
+
+    function populateDoctorSelect() {
+      bookDoctorSelect.innerHTML = doctorsData.map(doc => `<option value="${doc.id}">${doc.name} — ${doc.specialtyLabel} (${doc.fee})</option>`).join('');
+    }
+
+    function renderPaletteDetails(themeName) {
+      const chips = palettesMeta[themeName] || palettesMeta['calm-navy'];
+      paletteDetails.innerHTML = chips.map(chip => `
+        <div class="palette-chip"><span class="chip-color" style="background:${chip.hex}"></span>
+        <div><strong>${chip.name}</strong><code>${chip.hex}</code><small>${chip.role}</small></div></div>`).join('');
+    }
+
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-option').forEach(btn => btn.classList.toggle('active', btn.dataset.setTheme === themeName));
+      renderPaletteDetails(themeName);
+      try { localStorage.setItem('neurocare-theme', themeName); } catch (e) {}
+    }
+
+    function openModal(id) { const el = document.getElementById(id); if (el) { el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); } }
+    function closeModal(id) { const el = document.getElementById(id); if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); } }
+    document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
+    document.querySelectorAll('.modal-backdrop').forEach(b => b.addEventListener('click', e => { if (e.target === b) closeModal(b.id); }));
+
+    function openBookingModal(doctorId) {
+      document.getElementById('bookingForm').hidden = false;
+      document.getElementById('bookingSuccess').hidden = true;
+      if (doctorId) bookDoctorSelect.value = doctorId;
+      const dateInput = document.getElementById('bookDate');
+      if (!dateInput.value) { const t = new Date(); t.setDate(t.getDate() + 1); dateInput.value = t.toISOString().split('T')[0]; }
+      openModal('bookingModal');
+    }
+
+    function openAdDetail(adId) {
+      const ad = adsData.find(item => item.id === adId);
+      if (!ad) return;
+      document.getElementById('adDetailTitle').textContent = ad.title;
+      document.getElementById('adDetailBody').innerHTML = `
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap"><span class="ad-badge">${ad.badge}</span><span class="ad-offer-tag">${ad.offer}</span></div>
+        <p style="color:var(--text);font-size:0.96rem">${ad.desc}</p>
+        <div class="doctor-details">
+          <span>📍 الموقع: <strong>${ad.location}</strong></span>
+          <span>📞 للتواصل والحجز: <strong style="direction:ltr;display:inline-block">${ad.phone}</strong></span>
+          <span>🗓 صلاحية العرض: ${ad.validUntil}</span>
+        </div>
+        <button class="btn btn-amber btn-block" id="closeAndBookOffer">طلب الاستفادة من العرض</button>`;
+      document.getElementById('closeAndBookOffer').addEventListener('click', () => { closeModal('adDetailModal'); openBookingModal(''); });
+      openModal('adDetailModal');
+    }
+
+    document.querySelectorAll('[data-open-ad-modal]').forEach(btn => btn.addEventListener('click', () => openAdDetail(btn.dataset.openAdModal)));
+    document.querySelectorAll('#adFilters .pill').forEach(pill => pill.addEventListener('click', () => {
+      document.querySelectorAll('#adFilters .pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      renderAds(pill.dataset.adFilter);
+    }));
+
+    document.getElementById('heroSearchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      clinicSpecialtyFilter.value = document.getElementById('searchSpecialty').value;
+      clinicCityFilter.value = document.getElementById('searchCity').value;
+      renderDoctors();
+      document.getElementById('clinics').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('[data-jump-specialty]').forEach(card => card.addEventListener('click', () => {
+      clinicSpecialtyFilter.value = card.dataset.jumpSpecialty;
+      clinicCityFilter.value = 'all';
+      renderDoctors();
+      document.getElementById('clinics').scrollIntoView({ behavior: 'smooth' });
+    }));
+
+    clinicSpecialtyFilter.addEventListener('change', renderDoctors);
+    clinicCityFilter.addEventListener('change', renderDoctors);
+    document.querySelectorAll('[data-book-doctor]').forEach(btn => btn.addEventListener('click', () => openBookingModal(btn.dataset.bookDoctor)));
+
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const doc = doctorsData.find(d => d.id === bookDoctorSelect.value);
+      const name = document.getElementById('patientName').value.trim();
+      const date = document.getElementById('bookDate').value;
+      const code = 'NC-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('bookingSuccessText').textContent = `أهلاً ${name}، تم تسجيل حجزك المبدئي لدى ${doc ? doc.name : 'العيادة'} بتاريخ ${date}. رقم الحجز: ${code}`;
+      e.target.hidden = true;
+      document.getElementById('bookingSuccess').hidden = false;
+      e.target.reset();
+    });
+
+    function openAdvertiseModal() {
+      document.getElementById('advertiseForm').hidden = false;
+      document.getElementById('advertiseSuccess').hidden = true;
+      openModal('advertiseModal');
+    }
+    document.getElementById('openAdvertiseBtn').addEventListener('click', openAdvertiseModal);
+    document.querySelectorAll('[data-trigger-advertise]').forEach(btn => btn.addEventListener('click', openAdvertiseModal));
+
+    document.getElementById('advertiseForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const center = document.getElementById('adCenterName').value.trim();
+      const placement = document.getElementById('adPlacement').value;
+      const phone = document.getElementById('adPhone').value.trim();
+      const headline = document.getElementById('adHeadline').value.trim();
+      adsData.unshift({ id: 'user-ad-' + Date.now(), category: 'clinic', featured: true, badge: 'معاينة إعلان جديد', offer: placement, title: `${center} — ${headline}`, desc: 'إعلان مُضاف الآن للمعاينة المباشرة داخل صفحة عيادات المخ والأعصاب.', location: 'حسب اختيار المعلن', phone, validUntil: 'قيد المراجعة والنشر' });
+      document.querySelectorAll('#adFilters .pill').forEach(p => p.classList.toggle('active', p.dataset.adFilter === 'all'));
+      renderAds('all');
+      e.target.hidden = true;
+      document.getElementById('advertiseSuccess').hidden = false;
+      e.target.reset();
+      document.getElementById('ads').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('closeTopAd').addEventListener('click', () => document.getElementById('topAdBar').classList.add('hidden'));
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mainNav = document.getElementById('mainNav');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    window.addEventListener('scroll', () => document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 12));
+    document.querySelectorAll('.theme-option').forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.setTheme)));
+    document.getElementById('floatingPaletteBtn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'calm-navy';
+      setTheme(themeOrder[(themeOrder.indexOf(current) + 1) % themeOrder.length]);
+    });
+
+    populateDoctorSelect();
+    renderAds('all');
+    renderDoctors();
+    try {
+      const saved = localStorage.getItem('neurocare-theme');
+      setTheme(saved && palettesMeta[saved] ? saved : 'calm-navy');
+    } catch (e) { setTheme('calm-navy'); }
+  </script>
+</body>
+</html>
